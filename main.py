@@ -1,13 +1,10 @@
 import requests
 import json
 
-from scipy.linalg import pinvh
-from selenium.webdriver.common.print_page_options import PrintOptions
-
 
 def getData():
     # Full API URL here
-    url = "https://www.immobiliare.it/api-next/search-list/listings/?fkRegione=pie&idProvincia=TO&idComune=9987&idMZona[0]=194&idQuartiere[0]=682&idQuartiere[1]=668&idNazione=IT&idContratto=2&idCategoria=22&__lang=it&minLat=45.003166&maxLat=45.07243&minLng=7.609749&maxLng=7.699528&pag=1&paramsCount=6&path=%2Faffitto-garage%2Ftorino%2F"
+    url = "ur link here"
 
     headers = {
         "User-Agent": "Mozilla/5.0",
@@ -68,7 +65,7 @@ from datetime import datetime
 
 def write_to_sheet(data , checklist, sheet_name="BoxMonitor"):
     scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
-    creds = ServiceAccountCredentials.from_json_keyfile_name("ivory-folder-468420-g1-8e1ff4200f12.json", scope)
+    creds = ServiceAccountCredentials.from_json_keyfile_name("get the id in ur json file", scope)
     client = gspread.authorize(creds)
     sheet = client.open(sheet_name).sheet1
     print(len(data))
@@ -112,9 +109,10 @@ def write_to_sheet(data , checklist, sheet_name="BoxMonitor"):
 
 
 if __name__ == "__main__":
-    url = "https://www.immobiliare.it/api-next/search-list/listings/?fkRegione=pie&idProvincia=TO&idComune=9987&idMZona[0]=194&idQuartiere[0]=682&idQuartiere[1]=668&idNazione=IT&idContratto=2&idCategoria=22&__lang=it&minLat=45.003166&maxLat=45.07243&minLng=7.609749&maxLng=7.699528&pag=1&paramsCount=6&path=%2Faffitto-garage%2Ftorino%2F"
+ 
     listings = getData()
     print(listings)
     if listings:
         write_to_sheet(listings[0],listings[1])
+
         print("done")
